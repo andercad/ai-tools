@@ -42,8 +42,8 @@ if (hasBin("prettier")) {
   }
 }
 
-// ESLint: solo archivos JS/TS
-if (hasBin("eslint") && /\.(m?[jt]sx?|cjs)$/.test(abs)) {
+// ESLint: archivos JS/TS y templates HTML (requiere config @angular-eslint/template)
+if (hasBin("eslint") && /\.(m?[jt]sx?|cjs|html)$/.test(abs)) {
   const eslint = run(["eslint", "--fix", "--no-warn-ignored", `"${abs}"`]);
   if (eslint.status !== 0) {
     console.error(eslint.stdout + eslint.stderr);
