@@ -18,14 +18,29 @@ Marketplace `ai-tools` con los plugins `angular`, `nestjs`, `spring-boot` y `lif
 
 ### Instalación
 
-Sin clonar el repo (el `marketplace.json` está en `.claude-plugin/`, en la raíz):
+Sin clonar el repo (el `marketplace.json` está en `.claude-plugin/`, en la raíz). Tanto el marketplace como los plugins admiten `--scope`:
+
+| Scope            | Dónde se guarda                            | Alcance                                                 |
+| ---------------- | ------------------------------------------ | ------------------------------------------------------- |
+| `user` (defecto) | `~/.claude/settings.json`                  | Global: todos tus proyectos, solo tú                    |
+| `project`        | `.claude/settings.json` del proyecto       | Solo ese proyecto, se commitea y comparte con el equipo |
+| `local`          | `.claude/settings.local.json` del proyecto | Solo ese proyecto y solo tú (no se commitea)            |
+
+**Global** (todos los proyectos):
 
 ```bash
 claude plugin marketplace add andercad/ai-tools
-claude plugin install <plugin>@ai-tools --scope project   # desde la raíz del proyecto
+claude plugin install <plugin>@ai-tools
 ```
 
-`--scope project` activa solo ese plugin en el proyecto (lo anota en su `.claude/settings.json`, que se commitea y comparte con el equipo): cada proyecto elige los suyos sin editar el fichero a mano. Sin `--scope` se instala a nivel de usuario. Plugins: `angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`. Repo privado: requiere credenciales git configuradas (p. ej. `gh auth login`).
+**Proyecto** (ejecutar desde la raíz del proyecto):
+
+```bash
+claude plugin marketplace add andercad/ai-tools --scope project
+claude plugin install <plugin>@ai-tools --scope project
+```
+
+Con `--scope project` en el marketplace, quien clone el proyecto recibe la propuesta de registrarlo; con `--scope project` en el plugin, solo se activa ese plugin en el proyecto: cada proyecto elige los suyos sin editar el fichero a mano. Se pueden mezclar (marketplace global, plugins por proyecto). Plugins: `angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`. Repo privado: requiere credenciales git configuradas (p. ej. `gh auth login`).
 
 Con el repo clonado (desarrollo): `claude plugin marketplace add .`.
 
