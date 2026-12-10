@@ -29,7 +29,7 @@ Pide a Claude que use la skill `spring-project-guidelines`: escribe el bloque y,
 
 ## Instalación
 ```bash
-claude plugin marketplace add ./claude-code      # desde la raíz de este repo
+claude plugin marketplace add .      # desde la raíz de este repo
 claude plugin install spring-boot@ai-tools
 ```
 Prueba sin instalar: `claude --plugin-dir claude-code/plugins/spring-boot`.

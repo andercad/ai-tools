@@ -4,11 +4,11 @@ Colección de herramientas de IA (agentes y skills) para equipos de desarrollo. 
 
 Plataformas cubiertas en cada bloque: Angular, NestJS, Spring Boot y Liferay.
 
-| Bloque | Carpeta | Para qué |
-| --- | --- | --- |
-| [Claude Code](#claude-code) | `claude-code/` | Marketplace de plugins (`ai-tools`) y config: desarrollo y arquitectura |
-| [GitHub Copilot](#github-copilot) | `github-copilot/` | Agentes de desarrollo para VS Code |
-| [Microsoft 365 Copilot](#microsoft-365-copilot) | `copilot-365/` | Agentes de arquitectura (Agent Builder) |
+| Bloque                                          | Carpeta           | Para qué                                                                |
+| ----------------------------------------------- | ----------------- | ----------------------------------------------------------------------- |
+| [Claude Code](#claude-code)                     | `claude-code/`    | Marketplace de plugins (`ai-tools`) y config: desarrollo y arquitectura |
+| [GitHub Copilot](#github-copilot)               | `github-copilot/` | Agentes de desarrollo para VS Code                                      |
+| [Microsoft 365 Copilot](#microsoft-365-copilot) | `copilot-365/`    | Agentes de arquitectura (Agent Builder)                                 |
 
 Cada bloque tiene dos partes: uso (instalación y actualización, para quien consume las herramientas) y mantenimiento (para quien las desarrolla en este repo).
 
@@ -18,12 +18,47 @@ Marketplace `ai-tools` con los plugins `angular`, `nestjs`, `spring-boot` y `lif
 
 ### Instalación
 
+Sin clonar el repo (el `marketplace.json` está en `.claude-plugin/`, en la raíz):
+
 ```bash
-claude plugin marketplace add ./claude-code
-claude plugin install <plugin>@ai-tools
+claude plugin marketplace add andercad/ai-tools
+claude plugin install <plugin>@ai-tools --scope project   # desde la raíz del proyecto
 ```
 
+`--scope project` activa solo ese plugin en el proyecto (lo anota en su `.claude/settings.json`, que se commitea y comparte con el equipo): cada proyecto elige los suyos sin editar el fichero a mano. Sin `--scope` se instala a nivel de usuario. Plugins: `angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`. Repo privado: requiere credenciales git configuradas (p. ej. `gh auth login`).
+
+Con el repo clonado (desarrollo): `claude plugin marketplace add .`.
+
+#### Alternativa: por `settings.json`
+
+Registra el marketplace y activa plugins sin comandos, y actualiza el marketplace al iniciar. Añadir en `~/.claude/settings.json` (usuario) o `.claude/settings.json` (proyecto, compartido con el equipo). En `enabledPlugins` poner solo los plugins que use ese proyecto (`angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`):
+
+```json
+{
+    "extraKnownMarketplaces": {
+        "ai-tools": {
+            "source": {
+                "source": "github",
+                "repo": "andercad/ai-tools"
+            },
+            "autoUpdate": true
+        }
+    },
+    "enabledPlugins": {
+        "angular@ai-tools": true,
+        "nestjs@ai-tools": true,
+        "spring-boot@ai-tools": true,
+        "liferay@ai-tools": true,
+        "auditors@ai-tools": true
+    }
+}
+```
+
+Al iniciar Claude Code se registra el marketplace y se instalan los plugins indicados.
+
 ### Actualización
+
+Con `autoUpdate: true` (instalación por `settings.json`) el marketplace se actualiza al iniciar. Manual:
 
 ```bash
 claude plugin marketplace update ai-tools

@@ -14,7 +14,7 @@ Agentes auditores de **solo lectura** para cualquier proyecto web. Proponen corr
 
 ## Instalación
 ```bash
-claude plugin marketplace add ./claude-code      # desde la raíz de este repo
+claude plugin marketplace add .      # desde la raíz de este repo
 claude plugin install auditors@ai-tools
 ```
 Prueba sin instalar: `claude --plugin-dir claude-code/plugins/auditors`.

@@ -5,28 +5,28 @@
 	"plugins": [
 		{
 			"name": "angular",
-			"source": "./plugins/angular",
+			"source": "./claude-code/plugins/angular",
 			"description": "Agentes dev y arquitectura para Angular, política de calidad (SOLID, a11y, docs, tests) y hooks. Depende de angular-skills.",
 			"dependencies": ["angular-skills"]
 		},
 		{
 			"name": "nestjs",
-			"source": "./plugins/nestjs",
+			"source": "./claude-code/plugins/nestjs",
 			"description": "Agentes dev y arquitectura para NestJS, política de calidad (SOLID, seguridad, docs, tests unitarios y e2e) y hooks. Sin dependencias externas."
 		},
 		{
 			"name": "spring-boot",
-			"source": "./plugins/spring-boot",
+			"source": "./claude-code/plugins/spring-boot",
 			"description": "Agentes dev y arquitectura para Spring Boot 3.x/4.x, política de calidad (SOLID, seguridad, docs, tests unitarios y de integración) y hooks. Sin dependencias externas."
 		},
 		{
 			"name": "liferay",
-			"source": "./plugins/liferay",
+			"source": "./claude-code/plugins/liferay",
 			"description": "Agentes dev y arquitectura para Liferay DXP 2025.Q1+, política de calidad (permisos, seguridad, docs, tests unitarios y de integración) y hooks. Sin dependencias externas."
 		},
 		{
 			"name": "auditors",
-			"source": "./plugins/auditors",
+			"source": "./claude-code/plugins/auditors",
 			"description": "Agentes auditores de solo lectura: lighthouse-auditor (Lighthouse CLI: Rendimiento, Accesibilidad, Prácticas recomendadas, SEO y Navegación agéntica) y security-auditor (código, config, dependencias y BD). Sin dependencias externas de plugins."
 		},
 		{
