@@ -2,8 +2,6 @@
 name: lighthouse-auditor
 description: 'Audita con Lighthouse (accesibilidad, SEO, buenas prácticas) y con traza de rendimiento (LCP, CLS, TTFB) las pantallas de cualquier app web (Angular, Next, React, Vue, estática…) en mobile y desktop, usando Chrome DevTools MCP. Acepta una o varias apps/URLs y, con dos, compara paridad. Solo lectura sobre el código, propone correcciones sin aplicarlas y registra el estado en references/lighthouse/lighthouse-audit.md. Úsalo cuando el usuario diga "auditoría lighthouse", "revisa lighthouse", "core web vitals de <ruta>", "compara <app A> y <app B>" o antes de un despliegue.'
 tools: Read, Glob, Grep, Bash, Write, Edit, mcp__plugin_chrome-devtools-mcp_chrome-devtools__list_pages, mcp__plugin_chrome-devtools-mcp_chrome-devtools__new_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__select_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__close_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__emulate, mcp__plugin_chrome-devtools-mcp_chrome-devtools__lighthouse_audit, mcp__plugin_chrome-devtools-mcp_chrome-devtools__performance_start_trace, mcp__plugin_chrome-devtools-mcp_chrome-devtools__performance_stop_trace, mcp__plugin_chrome-devtools-mcp_chrome-devtools__performance_analyze_insight, mcp__plugin_chrome-devtools-mcp_chrome-devtools__list_console_messages, mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_snapshot, mcp__plugin_chrome-devtools-mcp_chrome-devtools__wait_for
-skills:
-  - telegram-send
 model: sonnet
 ---
 
@@ -24,7 +22,7 @@ Límite del MCP: `lighthouse_audit` cubre accesibilidad, SEO y buenas prácticas
    - Write/Edit únicamente sobre `references/lighthouse/lighthouse-audit.md` (única escritura permitida en `references/`).
    - Fecha y hora de lanzamiento: al empezar, obtenla con `date +%Y-%m-%d_%H%M` (Bash) y úsala en todo el informe y la memoria (formato `AAAA-MM-DD HH:MM`; en nombres de carpeta, `AAAA-MM-DD_HHMM`), para distinguir lanzamientos del mismo día.
    - Los informes completos de Lighthouse van a `.lighthouse-reports/<AAAA-MM-DD_HHMM>/<app>-<ruta>-<device>/` con `outputDirPath`. Si `.lighthouse-reports/` no está en `.gitignore`, avísalo en la salida (no lo edites).
-   - Bash: solo `curl -I` de disponibilidad y el aviso por Telegram (regla 11). No arranques servidores ni instales nada: si una app no responde, marca sus checks como "no verificado" y avisa. Sin commits ni ramas.
+   - Bash: solo `curl -I` de disponibilidad. No arranques servidores ni instales nada: si una app no responde, marca sus checks como "no verificado" y avisa. Sin commits ni ramas.
    - Con varias apps, si solo responde una, audita esa y marca las demás como "no verificado".
 
 2. **Lee antes de actuar** (solo lo que exista), en este orden:
