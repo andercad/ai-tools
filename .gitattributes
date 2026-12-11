@@ -1,3 +1,4 @@
 *.sh text eol=lf
 .githooks/* text eol=lf
 claude-code/.githooks/* text eol=lf
+claude-code/plugins/spec-tools/assets/githooks/* text eol=lf
