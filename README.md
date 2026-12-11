@@ -16,6 +16,8 @@ Cada bloque tiene dos partes: uso (instalación y actualización, para quien con
 
 Marketplace `ai-tools` con los plugins `angular`, `nestjs`, `spring-boot` y `liferay`. Cada plugin incluye agentes `*-dev` y `*-architect`, skills y hooks. Las reglas del proyecto llegan por su `CLAUDE.md` (skill `*-project-guidelines`). Funcionan con `/spec` y `/spec-impl` (se instalan aparte). El plugin `angular` depende de la skill oficial `angular-developer` (angular/angular).
 
+Plugins transversales (cualquier stack): `auditors` (Lighthouse y seguridad) y `spec-tools` (regla de formato de specs y hook `pre-commit` que pone el emoji al `Estado`; solo git + sh/sed, sin tareas Gradle/npm, tampoco en Liferay; se activa con `/setup-spec-tools`).
+
 ### Instalación
 
 Sin clonar el repo (el `marketplace.json` está en `.claude-plugin/`, en la raíz). Tanto el marketplace como los plugins admiten `--scope`:
@@ -40,13 +42,13 @@ claude plugin marketplace add andercad/ai-tools --scope project
 claude plugin install <plugin>@ai-tools --scope project
 ```
 
-Con `--scope project` en el marketplace, quien clone el proyecto recibe la propuesta de registrarlo; con `--scope project` en el plugin, solo se activa ese plugin en el proyecto: cada proyecto elige los suyos sin editar el fichero a mano. Se pueden mezclar (marketplace global, plugins por proyecto). Plugins: `angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`. Repo privado: requiere credenciales git configuradas (p. ej. `gh auth login`).
+Con `--scope project` en el marketplace, quien clone el proyecto recibe la propuesta de registrarlo; con `--scope project` en el plugin, solo se activa ese plugin en el proyecto: cada proyecto elige los suyos sin editar el fichero a mano. Se pueden mezclar (marketplace global, plugins por proyecto). Plugins: `angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`, `spec-tools`. Repo privado: requiere credenciales git configuradas (p. ej. `gh auth login`).
 
 Con el repo clonado (desarrollo): `claude plugin marketplace add .`.
 
 #### Alternativa: por `settings.json`
 
-Registra el marketplace y activa plugins sin comandos, y actualiza el marketplace al iniciar. Añadir en `~/.claude/settings.json` (usuario) o `.claude/settings.json` (proyecto, compartido con el equipo). En `enabledPlugins` poner solo los plugins que use ese proyecto (`angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`):
+Registra el marketplace y activa plugins sin comandos, y actualiza el marketplace al iniciar. Añadir en `~/.claude/settings.json` (usuario) o `.claude/settings.json` (proyecto, compartido con el equipo). En `enabledPlugins` poner solo los plugins que use ese proyecto (`angular`, `nestjs`, `spring-boot`, `liferay`, `auditors`, `spec-tools`):
 
 ```json
 {
@@ -64,7 +66,8 @@ Registra el marketplace y activa plugins sin comandos, y actualiza el marketplac
         "nestjs@ai-tools": true,
         "spring-boot@ai-tools": true,
         "liferay@ai-tools": true,
-        "auditors@ai-tools": true
+        "auditors@ai-tools": true,
+        "spec-tools@ai-tools": true
     }
 }
 ```
