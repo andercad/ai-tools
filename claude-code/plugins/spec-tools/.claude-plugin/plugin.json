@@ -1,0 +1,6 @@
+{
+  "name": "spec-tools",
+  "version": "0.1.0",
+  "description": "Instala en un proyecto la regla de formato de specs (spec-plan-format) y el hook pre-commit que pone el emoji al Estado de los .md. Comando explícito /setup-spec-tools.",
+  "keywords": ["spec", "pre-commit", "rules", "setup"]
+}

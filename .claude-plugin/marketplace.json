@@ -30,6 +30,32 @@
 			"description": "Agentes auditores de solo lectura: lighthouse-auditor (Lighthouse CLI: Rendimiento, Accesibilidad, Prácticas recomendadas, SEO y Navegación agéntica) y security-auditor (código, config, dependencias y BD). Sin dependencias externas de plugins."
 		},
 		{
+			"name": "spec-tools",
+			"source": "./claude-code/plugins/spec-tools",
+			"description": "Comando /setup-spec-tools: instala en el proyecto la regla spec-plan-format y el hook pre-commit que pone el emoji al Estado de los .md. Depende de spec-skills y spec-impl-skills.",
+			"dependencies": ["spec-skills", "spec-impl-skills"]
+		},
+		{
+			"name": "spec-skills",
+			"description": "Skill /spec (klerith, MIT). Sigue main de klerith/fernando-skills.",
+			"source": {
+				"source": "git-subdir",
+				"url": "https://github.com/klerith/fernando-skills.git",
+				"path": "skills/engineering/spec",
+				"ref": "main"
+			}
+		},
+		{
+			"name": "spec-impl-skills",
+			"description": "Skill /spec-impl (klerith, MIT). Sigue main de klerith/fernando-skills.",
+			"source": {
+				"source": "git-subdir",
+				"url": "https://github.com/klerith/fernando-skills.git",
+				"path": "skills/engineering/spec-impl",
+				"ref": "main"
+			}
+		},
+		{
 			"name": "angular-skills",
 			"description": "Skill oficial angular-developer (equipo de Angular, MIT). Sigue main de angular/angular.",
 			"source": {
