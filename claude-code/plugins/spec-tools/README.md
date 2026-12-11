@@ -21,6 +21,6 @@ Después, commitear los ficheros. `core.hooksPath` es local, pero el hook `Sessi
 
 ## Mantenimiento
 
-- Las copias de `assets/` deben ser idénticas a las fuentes `claude-code/.claude/rules/spec-plan-format.md` y `claude-code/.githooks/pre-commit` (los plugins se instalan aislados).
-- Comprobar: `node claude-code/plugins/spec-tools/validation/check.mjs`.
+- `assets/` es la única fuente de la regla y del hook (sin copias en el repo). Este repo usa `git config core.hooksPath claude-code/plugins/spec-tools/assets/githooks`.
+- El hook debe usar LF (`.gitattributes`).
 - Validar: `claude plugin validate claude-code/plugins/spec-tools`.
