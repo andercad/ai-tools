@@ -19,7 +19,7 @@ while IFS= read -r f; do
 		*) continue ;;
 	esac
 
-	sed -i -E "1,10s/^> \*\*Estado:\*\*[^\r]*(\r?)\$/> **Estado:** $emoji $palabra\1/" "$f"
+	sed -i -E "1,10s/^> \*\*Estado:\*\*.*$palabra/> **Estado:** $emoji $palabra/" "$f"
 	git add "$f"
 done
 exit 0

@@ -15,5 +15,5 @@ Instala en el proyecto actual (raíz del repo git) los ficheros de `${CLAUDE_PLU
 4. **Verificar LF**: tras copiar, `head -1 .githooks/pre-commit | od -c` no debe mostrar `\r`. Si lo muestra, quita los `\r` (`sed -i 's/\r$//'`) y vuelve a comprobar; con `core.autocrlf=true`, `git add --renormalize .githooks` deja el índice en LF. No des la instalación por buena sin esta comprobación.
 5. **Resumen final**: qué se copió/omitió y recordatorios:
    - Commitear `.claude/rules/spec-plan-format.md`, `.githooks/pre-commit` y `.gitattributes`.
-   - `core.hooksPath` es local: cada dev debe ejecutar `git config core.hooksPath .githooks` una vez por clon (o `/setup-spec-tools`).
+   - `core.hooksPath` es local, pero el plugin lo fija solo en cada clon al abrir sesión de Claude Code (hook `SessionStart`, solo si está vacío). Sin el plugin: `git config core.hooksPath .githooks` una vez por clon.
    - Volver a ejecutar el comando tras actualizar el plugin refresca los ficheros.

@@ -17,7 +17,7 @@ claude plugin install spec-tools@ai-tools
 /setup-spec-tools
 ```
 
-Después, commitear los ficheros. `core.hooksPath` es local: cada dev lo ejecuta una vez por clon.
+Después, commitear los ficheros. `core.hooksPath` es local, pero el hook `SessionStart` del plugin lo fija solo en cada clon al abrir sesión de Claude Code (solo si está vacío y existe `.githooks/pre-commit`). Sin el plugin: `git config core.hooksPath .githooks` una vez por clon.
 
 ## Mantenimiento
 
