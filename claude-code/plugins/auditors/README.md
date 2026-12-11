@@ -30,7 +30,7 @@ Reinicia Claude Code para aplicar.
 Los agentes se invocan por nombre o por su descripción ("auditoría lighthouse", "audita la seguridad"). Lanza `lighthouse-auditor` con la app en ejecución; si no responde, marca los checks como "no verificado".
 
 ## Regla de proyecto
-Los plugins no distribuyen reglas (`rules/`), así que `security-auditor` crea `.claude/rules/security-auditor.md` en el proyecto la primera vez que se ejecuta, con una regla genérica (propone lanzarlo tras tocar auth, migraciones, config, secretos o dependencias). Si ya existe no la toca: amplíala a mano (`paths`, viñetas).
+Los plugins no distribuyen reglas (`rules/`), así que el comando `/setup-auditors` copia (con confirmación) `assets/rules/security-auditor.md` a `.claude/rules/security-auditor.md` del proyecto. Es la única fuente de la regla: propone lanzar `security-auditor` tras tocar auth, migraciones, config, secretos o dependencias. Ajusta `paths` y viñetas a tu proyecto; si ya existe y difiere, el comando pide confirmación antes de sobrescribir. `security-auditor` no la crea: si falta, avisa de ejecutar `/setup-auditors`.
 
 ## Mantenimiento (desarrolladores)
 Tras editar el plugin, sube `version` en `.claude-plugin/plugin.json`: sin cambio de versión, Claude Code usa la caché. Después valida, haz commit/push y avisa al equipo.
