@@ -1,11 +1,17 @@
----
-paths:
-  - specs/**
----
+# Ubicación y formato de las specs
 
-# Formato de las specs
+## Ubicación
 
-Aplica al crear o editar specs (`/spec`). Prevalece sobre `template.md` de la skill `/spec` (externa, no se edita).
+Para `/spec` y `/spec-impl`, la carpeta de specs es `docs/specs/` desde la raíz del proyecto (raíz del repositorio Git), aunque la sesión se inicie en una subcarpeta. Estas instrucciones prevalecen sobre las rutas `specs/` de las skills externas:
+
+- Busca, numera, crea y edita las specs en `docs/specs/NN-slug.md`. Crea `docs/specs/` si no existe.
+- Comprueba las dependencias y busca o crea la configuración en `docs/specs/.spec-config.yml`; no sobrescribas una configuración existente.
+- Para `/spec-impl`, busca y lee tanto la spec como la configuración en `docs/specs/`.
+- Ignora los listados y configuraciones de `specs/` que las skills insertan automáticamente: consulta `docs/specs/` desde la raíz del proyecto antes de usarlos. No uses `specs/` como alternativa.
+
+## Formato
+
+Aplica al crear o editar specs en `docs/specs/` (`/spec`). Prevalece sobre `template.md` de la skill `/spec` (externa, no se edita).
 
 ## Cabecera
 
