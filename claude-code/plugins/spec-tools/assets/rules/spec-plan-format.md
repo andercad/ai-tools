@@ -8,6 +8,7 @@ Para `/spec` y `/spec-impl`, la carpeta de specs es `docs/specs/` desde la raíz
 - Comprueba las dependencias y busca o crea la configuración en `docs/specs/.spec-config.yml`; no sobrescribas una configuración existente.
 - Para `/spec-impl`, busca y lee tanto la spec como la configuración en `docs/specs/`.
 - Ignora los listados y configuraciones de `specs/` que las skills insertan automáticamente: consulta `docs/specs/` desde la raíz del proyecto antes de usarlos. No uses `specs/` como alternativa.
+- Para `/spec-impl`, toda rama que se cree debe llamarse `feature/<nombre-rama>` (p. ej. `feature/01-login`); si la skill propone otro prefijo o ninguno, usa `feature/`.
 
 ## Formato
 

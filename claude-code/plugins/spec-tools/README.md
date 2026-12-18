@@ -19,6 +19,8 @@ claude plugin install spec-tools@ai-tools
 
 Después, commitear los ficheros. `core.hooksPath` es local, pero el hook `SessionStart` del plugin lo fija solo en cada clon al abrir sesión de Claude Code (solo si está vacío y existe `.githooks/pre-commit`). Sin el plugin: `git config core.hooksPath .githooks` una vez por clon.
 
+La regla también obliga a que las ramas creadas por `/spec-impl` sean `feature/<nombre-rama>`.
+
 La regla se carga siempre para que `/spec` y `/spec-impl` usen `docs/specs/` incluso antes de crear o leer una spec. Las skills externas siguen indicando `specs/`: la regla sustituye esa ruta, incluida la de `.spec-config.yml`. Si ya hay specs o configuración en `specs/`, muévelas manualmente a `docs/specs/`; la instalación no las migra.
 
 En proyectos donde ya se ejecutó `/setup-spec-tools`, actualiza el plugin y vuelve a ejecutar el comando para copiar la nueva regla (con confirmación si difiere).
