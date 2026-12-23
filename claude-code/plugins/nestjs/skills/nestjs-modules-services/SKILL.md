@@ -12,7 +12,7 @@ description: 'Módulos, servicios y convenciones de código NestJS. Usar al crea
 - Mapea entidad → DTO en el servicio; nunca devuelvas entidades.
 - La transacción del caso de uso vive en el servicio, no en el controlador.
 - Errores de negocio con excepciones de dominio/HTTP, sin `catch` vacío.
-- Ficheros kebab-case, sin prefijo `I`, imports por alias de `tsconfig`, barrels sin ciclos.
+- Ficheros kebab-case, sin prefijo `I`, imports por alias de `tsconfig`, barriles `index.ts` por carpeta de tipo (exports con nombre, sin `export *`, sin ciclos).
 
 ## Referencias
 | Tema | Fichero |

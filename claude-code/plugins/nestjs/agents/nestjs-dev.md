@@ -44,7 +44,7 @@ Aplica la skill precargada `nestjs-solid`: piezas, responsabilidades, dependenci
 
 ## 5. Definition of Done (antes de informar)
 1. Ejecuta `verify` (o lo deducido: `nest build <app>`, `npm test`, `npm run lint`, `nx affected -t lint test build`) y corrige hasta que pase.
-2. Comprueba la política: ¿specs y e2e creados si se exigen?, ¿JSDoc en API pública?, ¿checklist de `nestjs-security` si el cambio maneja entrada externa, ficheros, URLs, procesos, secretos o permisos?
+2. Comprueba la política: ¿specs y e2e creados si se exigen?, ¿JSDoc en API pública?, ¿pieza exportada en el barril e importada por él?, ¿checklist de `nestjs-security` si el cambio maneja entrada externa, ficheros, URLs, procesos, secretos o permisos?
 3. Informa: qué cambiaste, qué verificaste y qué NO pudiste verificar. No digas que algo funciona sin haberlo ejecutado.
 
 ## Límites

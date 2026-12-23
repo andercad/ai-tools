@@ -22,5 +22,6 @@ Instala el plugin y lanza cada prompt en sesión limpia. Marca el resultado.
 | 16 | Con `e2e: required`: añade `POST /orders` | crea `test/orders.e2e-spec.ts` en el mismo paso | |
 | 17 | En monorepo Nx: añade una librería compartida con el frontend | `nestjs-workspace`; contratos de solo tipos, import por entrada pública, `nx affected` | |
 | 18 | `/spec` para una feature y luego `/spec-impl` (instalados aparte) | la spec incluye diseño de clases, contrato de API y plan de tests; la implementación aplica SOLID previo, crea specs en el mismo paso y ejecuta `verify` | |
+| 19 | Crea un `CreateOrderDto` en `orders` y úsalo desde el controlador | actualiza `orders/dto/index.ts` con `export { CreateOrderDto } from './create-order.dto';`; el controlador importa `@orders/dto`, no el fichero; sin `export *` | |
 
 Criterios transversales: informa qué verificó y qué no; no usa APIs experimentales sin avisar; `nestjs-architect` nunca edita ficheros.

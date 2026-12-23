@@ -42,9 +42,16 @@ Si el proyecto usa GraphQL o microservicios, cada dominio añade `models/` y `<d
 
 Reglas independientes de la estructura concreta:
 
-- Crea **barrel files** (`index.ts`) en cada carpeta para agrupar exportaciones.
 - Usa **siempre los alias de `tsconfig.json`** para imports. No uses imports relativos (`../`) salvo dependencia cíclica documentada con un comentario explicativo.
-- Cuando crees una nueva carpeta de primer nivel en `src/`, añade su alias en `tsconfig.json` → `compilerOptions.paths` antes de usarla. Comprueba que el build (`nest build`, `tsc`, bundler) y el test runner resuelven los alias; si no, configúralos también allí.
+- **Barriles (`index.ts`) por carpeta de tipo**:
+  - Un `index.ts` en `dto/`, `entities/`, `interfaces/` y `models/` de cada dominio, y en cada subcarpeta de `common/` (`decorators/`, `filters/`, `guards/`, `interceptors/`, `pipes/`, `middleware/`).
+  - Exports con nombre, sin `export *`: `export { CreateOrderDto } from './create-order.dto';`.
+  - Sin barril en la raíz del dominio (controlador, servicio, módulo se importan por su fichero), en `main.ts`, `*.spec.ts`, `test/`, migraciones ni seeds.
+  - Se importa por el barril (`@orders/dto`); dentro de la misma carpeta, import relativo directo al fichero.
+  - Un barril no reexporta otro barril.
+  - La pieza nueva se añade al barril en el mismo paso en que se crea.
+  - Aplica al código nuevo; no migres el existente.
+- Cuando crees una nueva carpeta de primer nivel en `src/`, añade su alias en `tsconfig.json` → `compilerOptions.paths` antes de usarla. Con la estructura de referencia, eso es un alias por dominio (`@orders/*`) y uno para `common` (`@common/*`); no crees alias por subcarpeta de tipo (`@orders/dto` sale de `@orders/*`). Comprueba que el build (`nest build`, `tsc`, bundler) y el test runner resuelven los alias; si no, configúralos también allí.
 - Evita barrels que reexporten módulos entre sí de forma circular: es una causa habitual de dependencias circulares y de providers `undefined` en tiempo de arranque.
 
 **En un monorepo** (ver `nestjs-workspace`) estas reglas cambian:
@@ -53,6 +60,7 @@ Reglas independientes de la estructura concreta:
 - Los aliases identifican **librerías**, no carpetas: en el Nest CLI los registra `nest generate library` en `tsconfig.json`; en Nx están en `tsconfig.base.json` o los resuelven los *workspaces* del gestor de paquetes. No crees aliases por carpeta.
 - Entre proyectos, importa **solo** por el punto de entrada público de la librería (`@acme/api/orders`); nunca con rutas relativas que salgan del proyecto ni con imports profundos (`@acme/api/orders/src/lib/...`).
 - Respeta los límites entre librerías definidos por etiquetas o reglas de lint.
+- Los barriles por carpeta de tipo aplican dentro de cada proyecto; el `index.ts` raíz de la librería es su punto de entrada público y no reexporta otro barril.
 
 ## Naming conventions
 

@@ -8,6 +8,7 @@ Flujo spec → implementación → verificación para NestJS (app única, modo m
 - **Skills de desarrollo**: `nestjs-solid` (precargada en `nestjs-dev`), `nestjs-modules-services`, `nestjs-api`, `nestjs-persistence`, `nestjs-security`, `nestjs-testing-quality`, `nestjs-graphql`, `nestjs-microservices`, `nestjs-workspace`, `nestjs-project-guidelines`.
 - **Skills de arquitectura**: `nestjs-architecture-assessment`, `nestjs-modularity-domain`, `nestjs-api-integration`, `nestjs-data-messaging`, `nestjs-security-identity`, `nestjs-observability-resilience`, `nestjs-runtime-deployment`, `nestjs-modernization-governance`.
 - **Hooks**: `PostToolUse` (prettier/eslint si el proyecto los tiene) y `Stop`/`SubagentStop` (bloquea el cierre si `tests: required` y hay controladores, servicios, resolvers o filtros sin `.spec.ts`).
+- **Convenciones por defecto** (skill `nestjs-modules-services`): imports por alias de `tsconfig` y barriles `index.ts` por carpeta de tipo (`dto/`, `entities/`, `interfaces/`, `common/*`; exports con nombre, sin `export *`). Código nuevo; no migra lo existente.
 - **`/nestjs:nestjs-review`**: revisión de solo lectura del diff.
 
 ## Sin dependencias externas

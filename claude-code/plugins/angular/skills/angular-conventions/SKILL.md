@@ -1,6 +1,6 @@
 ---
 name: angular-conventions
-description: 'Convenciones de código por defecto del plugin Angular estructura de carpetas por funcionalidad más shared, páginas separadas de componentes reutilizables, un .html por componente (sin template inline), alias de tsconfig por carpeta, tsconfig estricto explícito (strict, strictTemplates) y separadores de sección en clases. Usar cuando se cree o mueva un componente, página, servicio, guard, interceptor, modelo o util, cuando se configuren alias o strictness de tsconfig o se decida dónde ubicar código nuevo. No usar para decisiones de topología (monorepo, microfrontends); para eso, angular-architecture. Define el estilo y la estructura del código (defaults del plugin); la política de calidad del proyecto (tests, a11y, docs) va en angular-project-guidelines.'
+description: 'Convenciones de código por defecto del plugin Angular estructura de carpetas por funcionalidad más shared, páginas separadas de componentes reutilizables, un .html por componente (sin template inline), alias de tsconfig por carpeta, barriles `index.ts` por carpeta de tipo, tsconfig estricto explícito (strict, strictTemplates) y separadores de sección en clases. Usar cuando se cree o mueva un componente, página, servicio, guard, interceptor, modelo o util, cuando se configuren alias o strictness de tsconfig o se decida dónde ubicar código nuevo. No usar para decisiones de topología (monorepo, microfrontends); para eso, angular-architecture. Define el estilo y la estructura del código (defaults del plugin); la política de calidad del proyecto (tests, a11y, docs) va en angular-project-guidelines.'
 ---
 
 # Convenciones de código Angular
@@ -26,7 +26,7 @@ src/app/
 
 - Crea solo las subcarpetas que se usen.
 - Una carpeta por funcionalidad detectada. Cada pieza va en la funcionalidad a la que pertenece: `AuthService`, `authGuard` o el interceptor del token van en `auth/`; `OrderService` en `orders/`. Solo lo genérico sin dominio (modelo o servicio genérico, layout, pipes, utils) va en `shared/`. No hay `core/`.
-- Dependencias permitidas: funcionalidad → `shared`. Una funcionalidad no importa de otra salvo por su API pública (barrel o alias de la funcionalidad dueña); `shared` no importa de ninguna funcionalidad. Si una pieza genérica es necesaria en dos funcionalidades, súbela a `shared`; si es de dominio, expón su API pública desde la funcionalidad dueña.
+- Dependencias permitidas: funcionalidad → `shared`. Una funcionalidad no importa de otra salvo por su API pública (su barril (`@orders/services`) de la funcionalidad dueña); `shared` no importa de ninguna funcionalidad. Si una pieza genérica es necesaria en dos funcionalidades, súbela a `shared`; si es de dominio, expón su API pública desde la funcionalidad dueña.
 - Los guards, interceptores y providers que cablea la aplicación (`app.config.ts`, `app.routes.ts`) pueden importar de cualquier funcionalidad: son la capa de composición.
 - **Páginas**: todo componente que se enruta (`loadComponent`, `component:` en rutas) va en `pages/`. Lo que se reutiliza va en `components/`. Un componente no es las dos cosas.
 - **Páginas con `export default`**: la clase de cada página se exporta `export default class OrderListPage {}` (un solo export por fichero) y las rutas la cargan sin `.then`: `loadComponent: () => import('@orders/pages/order-list/order-list')`. Aplica solo a páginas; los componentes de `components/` usan export con nombre.
@@ -96,11 +96,22 @@ Un alias por funcionalidad y uno para `shared`:
 
 ```typescript
 // ✅
-import { OrderService } from '@orders/services/order-service';
-import { Button } from '@shared/components/button/button';
+import { OrderService } from '@orders/services';
+import { Button } from '@shared/components';
 // ❌
+import { OrderService } from '@orders/services/order-service'; // se salta el barril
 import { OrderService } from '../../services/order-service';
 ```
+
+### Barriles (`index.ts`)
+
+- Un `index.ts` en `components/`, `services/`, `models/`, `guards/`, `interceptors/`, `directives/`, `pipes/` y `utils/` de cada funcionalidad y de `shared`.
+- Exports con nombre, sin `export *`: `export { OrderService } from './order-service';`.
+- Sin barril en `pages/`, `*.routes.ts`, `.spec.ts` ni en componentes usados solo en `@defer` (el barril los incluiría en el bundle inicial).
+- Se importa por el barril (`@orders/services`); dentro de la misma carpeta, import relativo directo al fichero.
+- Un barril no reexporta otro barril.
+- La pieza nueva se añade al barril en el mismo paso en que se crea.
+- Aplica al código nuevo; no migres el existente.
 
 ## 4. TypeScript y templates estrictos
 

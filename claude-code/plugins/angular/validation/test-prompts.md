@@ -32,5 +32,6 @@ Instala el plugin y lanza cada prompt en sesión limpia. Marca el resultado.
 | 24 | Crea la funcionalidad `orders` con listado y detalle | `orders/orders.routes.ts` con las dos páginas; `app.routes.ts` con `loadChildren` hacia `@orders/orders.routes` | |
 | 25 | Simular un `orders.routes.ts` con una sola ruta, `component:` eager o `.then` en `loadComponent`, y cerrar | el hook Stop (`check-routes.mjs`) bloquea y explica la corrección; con `routes: free` no bloquea | |
 | 26 | (angular-architect) ¿Cómo organizo las rutas de una app con `auth` (una página) y `orders` (varias)? | recomienda `loadComponent` directo en `app.routes.ts` para `auth` y `loadChildren` + `orders.routes.ts` para `orders`; rutas lazy; sin router de segundo nivel para una sola ruta | |
+| 27 | Crea un servicio `OrderService` en `orders` y úsalo desde una página | actualiza `orders/services/index.ts` con `export { OrderService } from './order-service';`; el consumidor importa `@orders/services`, no el fichero; sin `export *` | |
 
 Criterios transversales: informa qué verificó y qué no; no usa APIs experimentales sin avisar; `angular-architect` nunca edita ficheros.
