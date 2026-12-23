@@ -47,8 +47,8 @@ Cada paso del "Plan de implementación" lleva título en negrita y **dos listas*
 ```markdown
 1. **Título corto del paso.**
    - **Acciones:**
-     - Crear `lib/x.ts` con …
-     - Registrar … en `lib/custom-lib-registry.ts`.
+     - Crear `src/lib/x.ts` con …
+     - Registrar … en `src/lib/custom-lib-registry.ts`.
    - **Verificaciones:**
      - `npx tsc --noEmit` sin errores.
      - `/home` home de la web.
